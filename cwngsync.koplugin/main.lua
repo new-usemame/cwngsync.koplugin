@@ -48,7 +48,7 @@ local CWNGSync = WidgetContainer:extend{
     name = "cwngsync",
     settings_key = "cwngsync",
     title = _("Login to NextGen Server"),
-    version = "4.1.89",  -- Plugin version mirrors CWNG release tag; keep in lockstep with _meta.lua
+    version = "4.1.90",  -- Plugin version mirrors CWNG release tag; keep in lockstep with _meta.lua
 
     push_timestamp = nil,
     pull_timestamp = nil,
@@ -2088,7 +2088,7 @@ function CWNGSync:pullLibraryProgress(ensure_networking)
                     failed = failed + 1
                 end
                 pullNextBook()
-            end)
+            end, nil, SyncLogic.progressContentDigest(self, doc_digest, file_path))
         if not ok then
             logger.dbg("CWNGSync: failed pulling library progress for", file_path, err)
             failed = failed + 1
@@ -2210,7 +2210,7 @@ function CWNGSync:updateProgress(ensure_networking, interactive, on_suspend)
                     showSyncError()
                 end
             end
-        end)
+        end, nil, nil, SyncLogic.progressContentDigest(self, doc_digest))
     if not ok then
         if interactive then showSyncError() end
         if err then logger.dbg("err:", err) end
@@ -2468,7 +2468,7 @@ function CWNGSync:getProgress(ensure_networking, interactive)
                     })
                 end
             end
-        end)
+        end, nil, SyncLogic.progressContentDigest(self, doc_digest))
     if not ok then
         if interactive then showSyncError() end
         if err then logger.dbg("err:", err) end
